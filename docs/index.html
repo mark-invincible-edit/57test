@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Server Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Server Console home">
+        <span class="brand-mark">SC</span>
+        <span>SERVER CONSOLE</span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection-dot" id="connectionDot"></span>
+        <span id="connectionLabel">Not connected</span>
+      </div>
+    </header>
+
+    <section class="intro" id="top">
+      <div class="eyebrow">ROBLOX · REMOTE ADMIN</div>
+      <h1>Control the server.<br><span>Not the Studio project.</span></h1>
+      <p>Find a live server by player username, then send one of the approved commands to that exact server.</p>
+    </section>
+
+    <section class="layout">
+      <div class="main-column">
+        <section class="panel command-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="eyebrow">01 / COMMAND ROUTER</div>
+              <h2>New command</h2>
+            </div>
+            <span class="panel-icon">⌘</span>
+          </div>
+
+          <form id="commandForm">
+            <label for="username">Player username</label>
+            <input id="username" name="username" autocomplete="off" spellcheck="false" placeholder="e.g. Builderman" maxlength="20" required>
+            <div class="field-help">The server containing this player will receive the command.</div>
+
+            <label for="command">Command</label>
+            <textarea id="command" name="command" rows="3" spellcheck="false" placeholder="announce hello everyone" maxlength="180" required></textarea>
+            <div class="command-examples">
+              <button type="button" class="example" data-command="announce hello everyone">announce</button>
+              <button type="button" class="example" data-command="heal">heal</button>
+              <button type="button" class="example" data-command="bring Builderman">bring</button>
+            </div>
+
+            <button class="primary-button" id="sendButton" type="submit">
+              <span>Send to server</span><span class="button-arrow">↗</span>
+            </button>
+            <div class="notice" id="formNotice" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="eyebrow">02 / EXECUTION</div>
+              <h2>Command activity</h2>
+            </div>
+            <button class="text-button" id="clearHistory" type="button">Clear view</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state">No commands sent in this session.</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel auth-panel">
+          <div class="eyebrow">ACCESS</div>
+          <h2>Admin session</h2>
+          <p class="muted">Use the private token assigned to you. It is kept in this browser tab only.</p>
+          <label for="token">Access token</label>
+          <input id="token" type="password" autocomplete="off" placeholder="Paste your admin token">
+          <div class="auth-actions">
+            <button class="secondary-button" id="saveToken" type="button">Connect</button>
+            <button class="text-button" id="forgetToken" type="button">Disconnect</button>
+          </div>
+          <div class="notice" id="authNotice" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel servers-panel">
+          <div class="panel-heading compact-heading">
+            <div>
+              <div class="eyebrow">LIVE PRESENCE</div>
+              <h2>Active servers</h2>
+            </div>
+            <button class="refresh-button" id="refreshServers" type="button" aria-label="Refresh active servers">↻</button>
+          </div>
+          <div class="server-count"><strong id="serverCount">—</strong><span>servers online</span></div>
+          <div id="serverList" class="server-list">
+            <div class="empty-state">Connect to load active servers.</div>
+          </div>
+        </section>
+
+        <section class="command-guide">
+          <div class="eyebrow">COMMAND REFERENCE</div>
+          <div class="guide-row"><code>announce message</code><span>Show a banner to everyone in the server.</span></div>
+          <div class="guide-row"><code>heal</code><span>Restore the selected player's health.</span></div>
+          <div class="guide-row"><code>bring username</code><span>Move that player beside the selected player.</span></div>
+          <div class="guide-footnote">Only these commands are enabled in this starter version.</div>
+        </section>
+      </aside>
+    </section>
+
+    <footer>
+      <span>PRIVATE EXPERIENCE TOOLING</span>
+      <span>Commands are validated by the server.</span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
