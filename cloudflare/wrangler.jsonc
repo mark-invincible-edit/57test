@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "roblox-remote-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://mark-invincible-edit.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REGISTRY",
+        "class_name": "Registry"
+      }
+    ]
+  },
+  "exports": {
+    "Registry": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
